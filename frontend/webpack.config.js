@@ -2,11 +2,13 @@ const path = require("path");
 const webpack = require('webpack');
 
 module.exports = {
+    // webpack-cli sets WEBPACK_SERVE when running the dev server
+    mode: process.env.WEBPACK_SERVE ? "development" : "production",
     entry: "./src/index.tsx",
     module: {
         rules: [
             {
-                test: /\.(tsx|jsx)?$/,
+                test: /\.(ts|tsx|jsx)$/,
                 use: {
                     loader: "babel-loader",
                     options: {
@@ -24,12 +26,13 @@ module.exports = {
             },
             {
                 test: /\.css$/,
-                loader: ["style-loader", "css-loader"]
+                use: ["style-loader", "css-loader"]
             },
             {
                 test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|ico)$/,
-                use: {
-                    loader: 'file-loader?name=assets/[name].[hash].[ext]'
+                type: "asset/resource",
+                generator: {
+                    filename: "assets/[name].[hash][ext]"
                 }
             }
         ]
@@ -47,7 +50,9 @@ module.exports = {
         }),
     ],
     devServer: {
-        contentBase: path.join(__dirname, "dist"),
+        static: {
+            directory: path.join(__dirname, "dist")
+        },
         compress: true,
         open: true,
         port: 9000
