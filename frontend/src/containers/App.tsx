@@ -122,7 +122,7 @@ class App extends React.Component<any, any> {
   render() {
     return (
       <Container>
-        <OverlayContainer isVisible={this.state.status == Status.STARTED}>
+        <OverlayContainer $isVisible={this.state.status == Status.STARTED}>
           <RecLabel>
             <FiberManualRecordIcon htmlColor={'red'} />
             REC
@@ -131,7 +131,7 @@ class App extends React.Component<any, any> {
             <FontAwesomeIcon icon={faStopCircle} size={'2x'} color={'#FFFFFF'}/>
           </StopButtonBlock>
         </OverlayContainer>
-        <OverlayContainer isVisible={this.state.status == Status.SENDING}>
+        <OverlayContainer $isVisible={this.state.status == Status.SENDING}>
           <ScaleLoader height={40} radius={5} width={10} margin={5} color={"#4F59F3"}/>
         </OverlayContainer>
         <MicrophoneContainer onClick={this.handleStartRecord}>
@@ -172,7 +172,7 @@ const MicrophoneContainer = styled.div`
   cursor: pointer;
 `;
 
-const OverlayContainer = styled.div<{ isVisible: boolean }>`
+const OverlayContainer = styled.div<{ $isVisible: boolean }>`
   width: 100vw;
   height: 100vh;
   position: absolute;
@@ -183,7 +183,7 @@ const OverlayContainer = styled.div<{ isVisible: boolean }>`
   left: 0;  
   background-color: rgb(0, 0, 0, 0.25);
   z-index: 10;
-  visibility: ${({ isVisible }) => (isVisible ? 'visible'  : 'hidden')};
+  visibility: ${({ $isVisible }) => ($isVisible ? 'visible'  : 'hidden')};
 `;
 
 const StopButtonBlock = styled.div`
